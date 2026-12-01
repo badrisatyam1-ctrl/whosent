@@ -599,8 +599,8 @@ github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWD
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
 github.com/subosito/gotenv v1.4.1 h1:jyEFiXpy21Wm81FBN71l9VoMMV8H8jG+qIK3GCpY6Qs=
 github.com/subosito/gotenv v1.4.1/go.mod h1:ayKnFf/c6rvx/2iiLrJUk1e6plDbT3edrFNGqEflhK0=
-github.com/superfly/macaroon v0.3.3 h1:ff86W84kqhdA7pI0eVTd2AhKEg/LVsIcLVnFC5PpkP0=
-github.com/superfly/macaroon v0.3.3/go.mod h1:lvaNFk0vyLvlZkxcfAwXgYhvSd0CTMtdFBbzfajmM9Q=
+github.com/superfly/macaroon v0.3.4 h1:gcKXMZwP4e68GKt7RLS8PnpbzHevw6nxGz0H6yPot60=
+github.com/superfly/macaroon v0.3.4/go.mod h1:lvaNFk0vyLvlZkxcfAwXgYhvSd0CTMtdFBbzfajmM9Q=
 github.com/tenntenn/modver v1.0.1 h1:2klLppGhDgzJrScMpkj9Ujy3rXPUspSjAcev9tSEBgA=
 github.com/tenntenn/modver v1.0.1/go.mod h1:bePIyQPb7UeioSRkw3Q0XeMhYZSMx9B8ePqg6SAMGH0=
 github.com/tenntenn/text/transform v0.0.0-20200319021203-7eef512accb3 h1:f+jULpRQGxTSkNYKJ51yaw6ChIqO+Je8UqsTKN/cDag=
