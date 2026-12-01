@@ -6,6 +6,8 @@ import (
 	"crypto/rand"
 	"crypto/sha256"
 	"errors"
+	"math/big"
+	"slices"
 	"testing"
 
 	"github.com/decred/dcrd/dcrec/secp256k1/v4"
@@ -24,9 +26,16 @@ func TestEachRequiredAlgorithmVerifies(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// crypto/ecdsa does not normalize s, so half its signatures are high-S.
+	n := elliptic.P256().Params().N
+	if s.Cmp(p256HalfOrder) > 0 {
+		s.Sub(n, s)
+	}
 	p256Sig := make([]byte, 64)
 	r.FillBytes(p256Sig[:32])
 	s.FillBytes(p256Sig[32:])
+	p256HighS := append([]byte(nil), p256Sig...)
+	new(big.Int).Sub(n, s).FillBytes(p256HighS[32:])
 	p256Key := DIDKey{Type: KeyP256, Key: elliptic.MarshalCompressed(elliptic.P256(), p256.X, p256.Y)}
 	p256Header := Varsig{Alg: algECDSA, Curve: curveP256, Hash: hashSHA2_256, Encoding: encDAGCBOR}
 
@@ -39,12 +48,22 @@ func TestEachRequiredAlgorithmVerifies(t *testing.T) {
 	k256Sig := make([]byte, 64)
 	kr.PutBytesUnchecked(k256Sig[:32])
 	kss.PutBytesUnchecked(k256Sig[32:])
+	k256HighS := append([]byte(nil), k256Sig...)
+	kss.Negate().PutBytesUnchecked(k256HighS[32:])
 	k256Key := DIDKey{Type: KeySecp256k1, Key: k256.PubKey().SerializeCompressed()}
 	k256Header := Varsig{Alg: algECDSA, Curve: curveK256, Hash: hashSHA2_256, Encoding: encDAGCBOR}
 
 	ed := newSigner("t", 0x01)
 	edKey, _ := parseDIDKey(ed.DID)
 	edSig := ed.sign(payload)
+	// S + L verifies under the bare equation; RFC 8032 requires S < L.
+	edPlusL := append([]byte(nil), edSig...)
+	order, _ := new(big.Int).SetString("7237005577332262213973186563042994240857116359379907606001950938285454250989", 10)
+	sl := slices.Clone(edSig[32:])
+	slices.Reverse(sl)
+	sl = new(big.Int).Add(new(big.Int).SetBytes(sl), order).FillBytes(make([]byte, 32))
+	slices.Reverse(sl)
+	copy(edPlusL[32:], sl)
 
 	flip := func(b []byte) []byte {
 		c := append([]byte(nil), b...)
@@ -61,10 +80,13 @@ func TestEachRequiredAlgorithmVerifies(t *testing.T) {
 	}{
 		{"Ed25519", edHeader, edKey, edSig, true, false},
 		{"Ed25519, tampered", edHeader, edKey, flip(edSig), false, false},
+		{"Ed25519, S + L", edHeader, edKey, edPlusL, false, false},
 		{"P-256", p256Header, p256Key, p256Sig, true, false},
 		{"P-256, tampered", p256Header, p256Key, flip(p256Sig), false, false},
+		{"P-256, high-S", p256Header, p256Key, p256HighS, false, false},
 		{"secp256k1", k256Header, k256Key, k256Sig, true, false},
 		{"secp256k1, tampered", k256Header, k256Key, flip(k256Sig), false, false},
+		{"secp256k1, high-S", k256Header, k256Key, k256HighS, false, false},
 		{"a header that names another key type", p256Header, edKey, edSig, false, false},
 		{"an ECDSA signature of the wrong length", p256Header, p256Key, p256Sig[:63], false, false},
 		{"a DAG-JSON payload", Varsig{Alg: algEdDSA, Curve: curveEd25519, Hash: hashSHA2_512, Encoding: encDAGJSON}, edKey, edSig, false, true},
@@ -74,6 +96,16 @@ func TestEachRequiredAlgorithmVerifies(t *testing.T) {
 		err := verifySig(tt.h, tt.key, payload, tt.sig)
 		if (err == nil) != tt.ok || errors.Is(err, errUnsupported) != tt.unsupported {
 			t.Errorf("%s: %v", tt.name, err)
+		}
+	}
+	// The high-S twins must fail for being high-S, not by chance.
+	for _, tt := range []struct {
+		h   Varsig
+		key DIDKey
+		sig []byte
+	}{{p256Header, p256Key, p256HighS}, {k256Header, k256Key, k256HighS}} {
+		if err := verifySig(tt.h, tt.key, payload, tt.sig); !errors.Is(err, errHighS) {
+			t.Errorf("a high-S %s signature: %v, want %v", tt.key.Type, err, errHighS)
 		}
 	}
 }

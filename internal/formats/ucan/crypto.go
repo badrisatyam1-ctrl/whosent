@@ -17,8 +17,21 @@ import (
 // that is wrong.
 var errUnsupported = errors.New("unsupported")
 
+// errHighS is an ECDSA signature in the malleable high-S form, which the
+// specification rejects even though it verifies.
+var errHighS = errors.New("an ECDSA signature with s above n/2; UCAN requires the low-S form")
+
+// p256HalfOrder is n/2 for P-256, the largest canonical s.
+var p256HalfOrder = new(big.Int).Rsh(elliptic.P256().Params().N, 1)
+
 // verifySig checks sig over payload with the issuer's key, as the varsig
 // header says it was made. ECDSA signatures are r||s, 64 bytes.
+//
+// The signature must also be canonical (UCAN 1.0 and varsig, "Canonical
+// Signatures"). An ECDSA (r, s) that verifies has a twin (r, n-s) that
+// verifies too, and the twin gives the same token a second CID, which
+// slips past revocation and replay checks keyed by CID. Only low-S passes.
+// Ed25519 needs no check here: ed25519.Verify already rejects S >= L.
 func verifySig(h Varsig, key DIDKey, payload, sig []byte) error {
 	if kt := h.keyType(); kt == KeyUnknown {
 		return fmt.Errorf("%w: a varsig header for %s", errUnsupported, h)
@@ -59,6 +72,9 @@ func verifySig(h Varsig, key DIDKey, payload, sig []byte) error {
 				return errors.New("the issuer's P-256 key is not a point on the curve")
 			}
 			r, s := new(big.Int).SetBytes(sig[:32]), new(big.Int).SetBytes(sig[32:])
+			if s.Cmp(p256HalfOrder) > 0 {
+				return errHighS
+			}
 			if !ecdsa.Verify(pub, digest[:], r, s) {
 				return errors.New("the signature does not verify")
 			}
@@ -71,6 +87,9 @@ func verifySig(h Varsig, key DIDKey, payload, sig []byte) error {
 		var r, s secp256k1.ModNScalar
 		if r.SetByteSlice(sig[:32]) || s.SetByteSlice(sig[32:]) {
 			return errors.New("the signature does not verify")
+		}
+		if s.IsOverHalfOrder() {
+			return errHighS
 		}
 		if !k256ecdsa.NewSignature(&r, &s).Verify(digest[:], pub) {
 			return errors.New("the signature does not verify")
