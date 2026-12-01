@@ -72,6 +72,8 @@ A UCAN 1.0 chain is a series of delegations, each signed by its issuer's `did:ke
 
 Everything is checked by whosent's own code. go-ucan v1.2.0 reads only the release-candidate tags and departs from the specification's policy semantics, so agreement rests on the specification's 1.0.0 fixtures: all 20 invocation cases, the delegation and the policy fixtures.
 
+Signatures must be canonical, as UCAN 1.0 and varsig require: an ECDSA signature with `s` above `n/2` fails U2 even though it verifies, since its twin `(r, n-s)` would give the same token a second CID and slip past revocation by CID. Ed25519 signatures with `S` at or above the group order are rejected by the verifier itself.
+
 A policy that holds only because `not` turned an unresolved selector true is left unchecked. A chain without an invocation applies no policy, and its headline says so.
 
 ## Macaroons

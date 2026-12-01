@@ -85,7 +85,7 @@ UCAN 1.0 delegations from the subject down to an invocation, checked against the
 | Rule | Checks |
 | :--: | :--- |
 | U1 | canonical DAG-CBOR envelope with a varsig header and a well-formed `ucan/dlg@1.0.0` or `ucan/inv@1.0.0` payload |
-| U2 | the signature verifies against the issuer's `did:key` (Ed25519, P-256, secp256k1); other DID methods are not checked |
+| U2 | the signature verifies against the issuer's `did:key` (Ed25519, P-256, secp256k1) and is canonical (low-S for ECDSA); other DID methods are not checked |
 | U3 | `nbf` and `exp` hold at the evaluation time, within the skew |
 | U4 | the first delegation is issued by its subject, and each token by the audience of the delegation above it |
 | U5 | every token is about the same subject; a powerline (`sub: null`) may not be the root |
