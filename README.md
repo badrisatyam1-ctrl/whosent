@@ -234,7 +234,7 @@ Report a vulnerability through a [private advisory](https://github.com/dyokto/wh
 ## Related
 
 - [biscuit-cli](https://github.com/eclipse-biscuit/biscuit-cli) creates and attenuates Biscuit tokens.
-- [y509](https://github.com/kanywst/y509) does the same job for X.509 certificate chains.
+- [y509](https://github.com/dyokto/y509) does the same job for X.509 certificate chains.
 
 ## Development
 
