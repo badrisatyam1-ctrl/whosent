@@ -7,7 +7,7 @@ Bug reports and patches are welcome. For a suspected vulnerability, use the [sec
 Go 1.27+ is the only prerequisite. `golangci-lint` and `govulncheck` are pinned as `tool` directives in `go.mod`, so there is nothing separate to install.
 
 ```bash
-git clone https://github.com/kanywst/whosent
+git clone https://github.com/dyokto/whosent
 cd whosent
 make run    # builds and takes the demo tour
 ```

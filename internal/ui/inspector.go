@@ -6,7 +6,7 @@ import (
 
 	"charm.land/lipgloss/v2"
 
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // renderInspector is the selected link in full: what it grants and to whom,

@@ -9,9 +9,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/kanywst/whosent/internal/formats/all"
-	"github.com/kanywst/whosent/internal/termsafe"
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/internal/formats/all"
+	"github.com/dyokto/whosent/internal/termsafe"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // hostile is what a chain's author could put in any string field to take

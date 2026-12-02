@@ -6,7 +6,7 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"github.com/kanywst/whosent/internal/formats/biscuit/datalog"
+	"github.com/dyokto/whosent/internal/formats/biscuit/datalog"
 )
 
 // Minter builds tokens, for the demos and the tests. It signs as the

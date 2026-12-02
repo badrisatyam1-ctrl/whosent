@@ -14,7 +14,7 @@ import (
 	"github.com/superfly/macaroon/flyio"
 	"github.com/superfly/macaroon/resset"
 
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // The question form's fields. A Fly.io token is asked about one request,

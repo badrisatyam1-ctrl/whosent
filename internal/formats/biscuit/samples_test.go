@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kanywst/whosent/internal/formats/biscuit/datalog"
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/internal/formats/biscuit/datalog"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // The specification's samples are the reference implementation's own

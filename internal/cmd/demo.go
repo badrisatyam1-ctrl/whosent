@@ -8,9 +8,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/kanywst/whosent/internal/ui"
-	"github.com/kanywst/whosent/internal/version"
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/internal/ui"
+	"github.com/dyokto/whosent/internal/version"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // fixedBase is the base time --fixed mints at, the same one emitted fixtures

@@ -1,7 +1,7 @@
 <!--
 For a security fix, coordinate through a private advisory first rather than
 opening a public pull request:
-https://github.com/kanywst/whosent/security/advisories/new
+https://github.com/dyokto/whosent/security/advisories/new
 -->
 
 ## What this changes

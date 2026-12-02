@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kanywst/whosent/internal/formats/all"
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/internal/formats/all"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // emitScenario writes any format's scenario and returns the check command's

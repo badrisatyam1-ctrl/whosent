@@ -14,9 +14,9 @@ import (
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 
-	"github.com/kanywst/whosent/internal/formats/all"
-	"github.com/kanywst/whosent/internal/ui"
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/internal/formats/all"
+	"github.com/dyokto/whosent/internal/ui"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // Exit codes. Only a chain that verified with every input supplied exits 0,

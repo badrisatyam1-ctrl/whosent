@@ -10,7 +10,7 @@ import (
 	"google.golang.org/protobuf/encoding/protowire"
 	"google.golang.org/protobuf/proto"
 
-	"github.com/kanywst/whosent/internal/formats/biscuit/pb"
+	"github.com/dyokto/whosent/internal/formats/biscuit/pb"
 )
 
 // The supported block versions: v3.0 to v3.3.

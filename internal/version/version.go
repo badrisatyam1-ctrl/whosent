@@ -5,7 +5,7 @@ import (
 	"runtime/debug"
 )
 
-// Set at build time with -ldflags "-X github.com/kanywst/whosent/internal/version.Version=...".
+// Set at build time with -ldflags "-X github.com/dyokto/whosent/internal/version.Version=...".
 var (
 	Version   = "dev"
 	GitCommit = ""

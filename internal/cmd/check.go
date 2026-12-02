@@ -7,7 +7,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 func newCheck(f *flags, reg *chain.Registry, stdin io.Reader, stdout, stderr io.Writer) *cobra.Command {

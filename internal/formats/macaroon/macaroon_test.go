@@ -17,8 +17,8 @@ import (
 	"github.com/superfly/macaroon/flyio"
 	"github.com/superfly/macaroon/resset"
 
-	"github.com/kanywst/whosent/pkg/chain"
-	"github.com/kanywst/whosent/pkg/chain/chaintest"
+	"github.com/dyokto/whosent/pkg/chain"
+	"github.com/dyokto/whosent/pkg/chain/chaintest"
 )
 
 func TestTheAdapterKeepsTheContract(t *testing.T) {

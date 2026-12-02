@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/kanywst/whosent/internal/termsafe"
+	"github.com/dyokto/whosent/internal/termsafe"
 )
 
 // printer returns the one way human output reaches a terminal: the format

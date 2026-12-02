@@ -6,7 +6,7 @@ import (
 
 	"charm.land/lipgloss/v2"
 
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // renderPanels lays out the lower half: the authority matrix and findings

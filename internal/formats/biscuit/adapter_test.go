@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kanywst/whosent/pkg/chain"
-	"github.com/kanywst/whosent/pkg/chain/chaintest"
+	"github.com/dyokto/whosent/pkg/chain"
+	"github.com/dyokto/whosent/pkg/chain/chaintest"
 )
 
 func TestTheAdapterKeepsTheContract(t *testing.T) {

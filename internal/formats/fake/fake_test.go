@@ -3,7 +3,7 @@ package fake
 import (
 	"testing"
 
-	"github.com/kanywst/whosent/pkg/chain/chaintest"
+	"github.com/dyokto/whosent/pkg/chain/chaintest"
 )
 
 // The test adapter keeps the promises a real one does; otherwise the view's

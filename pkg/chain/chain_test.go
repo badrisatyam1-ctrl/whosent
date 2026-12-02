@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // claimer is an adapter that claims every input with a fixed confidence.

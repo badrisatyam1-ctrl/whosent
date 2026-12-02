@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/kanywst/whosent/internal/formats/biscuit/datalog"
-	"github.com/kanywst/whosent/internal/formats/biscuit/pb"
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/internal/formats/biscuit/datalog"
+	"github.com/dyokto/whosent/internal/formats/biscuit/pb"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // The rules, in the order every link lists them.

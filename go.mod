@@ -1,4 +1,4 @@
-module github.com/kanywst/whosent
+module github.com/dyokto/whosent
 
 go 1.27.4
 

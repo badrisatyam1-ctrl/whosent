@@ -4,7 +4,7 @@ package ui
 import (
 	tea "charm.land/bubbletea/v2"
 
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // Session is one chain to show. The view evaluates it again as the user

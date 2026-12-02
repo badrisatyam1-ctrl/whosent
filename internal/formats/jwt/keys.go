@@ -14,8 +14,8 @@ import (
 
 	jose "github.com/go-jose/go-jose/v4"
 
-	"github.com/kanywst/whosent/internal/trust"
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/internal/trust"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // algorithms is every signature algorithm whosent verifies. Public-key

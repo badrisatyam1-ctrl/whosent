@@ -8,8 +8,8 @@ import (
 
 	"google.golang.org/protobuf/encoding/protojson"
 
-	"github.com/kanywst/whosent/internal/formats/biscuit/datalog"
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/internal/formats/biscuit/datalog"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // chain describes the analysis in the neutral model.

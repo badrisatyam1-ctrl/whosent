@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/kanywst/whosent/internal/termsafe"
+	"github.com/dyokto/whosent/internal/termsafe"
 )
 
 // scrub neutralises every string reachable from v, which must be a pointer,

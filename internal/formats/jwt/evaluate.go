@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // plan is one link of the chain before it is checked: either a token of

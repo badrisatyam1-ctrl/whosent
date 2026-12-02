@@ -9,8 +9,8 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"github.com/kanywst/whosent/internal/formats/biscuit/datalog"
-	"github.com/kanywst/whosent/internal/formats/biscuit/pb"
+	"github.com/dyokto/whosent/internal/formats/biscuit/datalog"
+	"github.com/dyokto/whosent/internal/formats/biscuit/pb"
 )
 
 // Prefix marks a token in text when nothing else says it is a Biscuit.

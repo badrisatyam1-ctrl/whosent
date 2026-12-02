@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/kanywst/whosent/internal/formats/biscuit/datalog"
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/internal/formats/biscuit/datalog"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // The question form: the request's facts, and the policy that decides.

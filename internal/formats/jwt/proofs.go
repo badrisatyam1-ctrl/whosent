@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // Actor proofs (draft-mcguinness-oauth-actor-proofs-01) put each actor's

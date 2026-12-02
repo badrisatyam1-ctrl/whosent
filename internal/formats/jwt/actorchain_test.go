@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 var chainKeys = []demoKey{keyChainAS, keyChainPlanner, keyChainResearch}

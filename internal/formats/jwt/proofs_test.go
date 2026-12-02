@@ -8,8 +8,8 @@ import (
 
 	jose "github.com/go-jose/go-jose/v4"
 
-	"github.com/kanywst/whosent/pkg/chain"
-	"github.com/kanywst/whosent/pkg/chain/chaintest"
+	"github.com/dyokto/whosent/pkg/chain"
+	"github.com/dyokto/whosent/pkg/chain/chaintest"
 )
 
 // proofCase builds a token carrying actor proofs for planner-agent (older)

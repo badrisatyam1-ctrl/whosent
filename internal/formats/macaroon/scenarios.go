@@ -15,8 +15,8 @@ import (
 	"github.com/superfly/macaroon/flyio"
 	"github.com/superfly/macaroon/resset"
 
-	"github.com/kanywst/whosent/internal/safewrite"
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/internal/safewrite"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // The demos mint their macaroons on every run with fixed keys and nonces,

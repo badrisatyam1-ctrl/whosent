@@ -7,7 +7,7 @@ import (
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/kanywst/whosent/internal/termsafe"
+	"github.com/dyokto/whosent/internal/termsafe"
 )
 
 // width is the number of terminal cells s occupies, ignoring escapes.

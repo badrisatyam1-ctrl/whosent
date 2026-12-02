@@ -4,11 +4,11 @@
 package all
 
 import (
-	"github.com/kanywst/whosent/internal/formats/biscuit"
-	"github.com/kanywst/whosent/internal/formats/jwt"
-	"github.com/kanywst/whosent/internal/formats/macaroon"
-	"github.com/kanywst/whosent/internal/formats/ucan"
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/internal/formats/biscuit"
+	"github.com/dyokto/whosent/internal/formats/jwt"
+	"github.com/dyokto/whosent/internal/formats/macaroon"
+	"github.com/dyokto/whosent/internal/formats/ucan"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // Adapters returns every format, in the order --format lists them and the

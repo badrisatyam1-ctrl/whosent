@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kanywst/whosent/internal/safewrite"
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/internal/safewrite"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // The demos mint their tokens on every run from fixed seeds, so they are

@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // The rules, in the order the view lists them.

@@ -18,7 +18,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // ID is the format's name.

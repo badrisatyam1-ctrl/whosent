@@ -11,7 +11,7 @@ import (
 
 	fly "github.com/superfly/macaroon"
 
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // node is one link: a macaroon being minted (a root or a discharge), or a

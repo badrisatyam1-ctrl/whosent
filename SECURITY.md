@@ -13,7 +13,7 @@ Fixes ship as a new release. There are no backport branches.
 
 ## Reporting a vulnerability
 
-**[Open a draft advisory](https://github.com/kanywst/whosent/security/advisories/new)** on GitHub. That is the only channel; do not open a public issue.
+**[Open a draft advisory](https://github.com/dyokto/whosent/security/advisories/new)** on GitHub. That is the only channel; do not open a public issue.
 
 Include what you can of:
 

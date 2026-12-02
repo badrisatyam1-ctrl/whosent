@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kanywst/whosent/internal/formats/all"
-	"github.com/kanywst/whosent/internal/termsafe"
+	"github.com/dyokto/whosent/internal/formats/all"
+	"github.com/dyokto/whosent/internal/termsafe"
 )
 
 // hostile is what an attacker writes into every string of a chain: clear

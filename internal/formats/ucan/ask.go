@@ -9,7 +9,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // AskFields are the question: a command and its arguments.

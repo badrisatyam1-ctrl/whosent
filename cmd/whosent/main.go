@@ -5,7 +5,7 @@ package main
 import (
 	"os"
 
-	"github.com/kanywst/whosent/internal/cmd"
+	"github.com/dyokto/whosent/internal/cmd"
 )
 
 func main() { os.Exit(cmd.Execute()) }

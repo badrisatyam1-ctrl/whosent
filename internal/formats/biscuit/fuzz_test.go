@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kanywst/whosent/internal/formats/biscuit/datalog"
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/internal/formats/biscuit/datalog"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // FuzzAnalyze feeds arbitrary bytes through everything a token reaches:

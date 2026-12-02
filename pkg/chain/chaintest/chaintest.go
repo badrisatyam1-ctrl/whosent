@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // Base is the time scenarios are minted at in the suite. It is fixed so that

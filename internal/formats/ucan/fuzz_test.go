@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kanywst/whosent/pkg/chain"
-	"github.com/kanywst/whosent/pkg/chain/chaintest"
+	"github.com/dyokto/whosent/pkg/chain"
+	"github.com/dyokto/whosent/pkg/chain/chaintest"
 )
 
 // FuzzAnalyze feeds arbitrary bytes through everything a chain reaches:

@@ -26,7 +26,7 @@ builds:
       - amd64
       - arm64
     ldflags:
-      - -s -w -X github.com/kanywst/whosent/internal/version.Version={{.Version}} -X github.com/kanywst/whosent/internal/version.GitCommit={{.Commit}} -X github.com/kanywst/whosent/internal/version.BuildDate={{.Date}}
+      - -s -w -X github.com/dyokto/whosent/internal/version.Version={{.Version}} -X github.com/dyokto/whosent/internal/version.GitCommit={{.Commit}} -X github.com/dyokto/whosent/internal/version.BuildDate={{.Date}}
 
 archives:
   - formats:
@@ -48,7 +48,7 @@ release:
   # Named rather than inferred from the git remote, so a fork's tag cannot
   # publish under this name and a checkout with no remote still validates.
   github:
-    owner: kanywst
+    owner: dyokto
     name: whosent
   prerelease: auto
   # Lets a partially-failed release be re-run. Without this, re-uploading an
@@ -107,7 +107,7 @@ homebrew_casks:
       bash: completions/whosent.bash
       zsh: completions/whosent.zsh
       fish: completions/whosent.fish
-    homepage: "https://github.com/kanywst/whosent"
+    homepage: "https://github.com/dyokto/whosent"
     description: "Who sent this agent? A TUI for delegation chains: JWT token exchange (act), Biscuit, UCAN and macaroons"
     repository:
       owner: kanywst
@@ -142,7 +142,7 @@ signs:
 nfpms:
   - maintainer: kanywst
     description: "Who sent this agent? A TUI for delegation chains: JWT token exchange (act), Biscuit, UCAN and macaroons"
-    homepage: https://github.com/kanywst/whosent
+    homepage: https://github.com/dyokto/whosent
     license: Apache-2.0
     formats:
       - deb

@@ -20,8 +20,8 @@ import (
 
 	jose "github.com/go-jose/go-jose/v4"
 
-	"github.com/kanywst/whosent/internal/safewrite"
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/internal/safewrite"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 // Demo identities. The keys are derived from fixed seeds, and Ed25519

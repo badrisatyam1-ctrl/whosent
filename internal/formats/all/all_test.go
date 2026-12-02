@@ -3,7 +3,7 @@ package all
 import (
 	"testing"
 
-	"github.com/kanywst/whosent/pkg/chain/chaintest"
+	"github.com/dyokto/whosent/pkg/chain/chaintest"
 )
 
 // Every registered format passes the conformance suite, and the registry

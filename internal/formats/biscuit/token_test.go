@@ -11,9 +11,9 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"github.com/kanywst/whosent/internal/formats/biscuit/datalog"
-	"github.com/kanywst/whosent/internal/formats/biscuit/pb"
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/internal/formats/biscuit/datalog"
+	"github.com/dyokto/whosent/internal/formats/biscuit/pb"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 var testAt = time.Date(2026, 9, 12, 8, 1, 0, 0, time.UTC)

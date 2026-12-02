@@ -13,7 +13,7 @@ import (
 
 	"filippo.io/edwards25519"
 
-	"github.com/kanywst/whosent/internal/formats/biscuit/datalog"
+	"github.com/dyokto/whosent/internal/formats/biscuit/datalog"
 )
 
 // Key is a public key a block is signed or verified with.

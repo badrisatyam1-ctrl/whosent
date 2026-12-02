@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kanywst/whosent/internal/formats/all"
-	"github.com/kanywst/whosent/pkg/chain"
+	"github.com/dyokto/whosent/internal/formats/all"
+	"github.com/dyokto/whosent/pkg/chain"
 )
 
 func runCmd(t *testing.T, stdin string, args ...string) (int, string, string) {

@@ -10,9 +10,9 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/kanywst/whosent/internal/formats/all"
-	"github.com/kanywst/whosent/internal/formats/fake"
-	"github.com/kanywst/whosent/pkg/chain/chaintest"
+	"github.com/dyokto/whosent/internal/formats/all"
+	"github.com/dyokto/whosent/internal/formats/fake"
+	"github.com/dyokto/whosent/pkg/chain/chaintest"
 )
 
 // demoSessions mints every registered format's demo scenarios at the fixed

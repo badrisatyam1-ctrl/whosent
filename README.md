@@ -1,6 +1,6 @@
 # whosent
 
-[![Test](https://github.com/kanywst/whosent/actions/workflows/test.yml/badge.svg)](https://github.com/kanywst/whosent/actions/workflows/test.yml)
+[![Test](https://github.com/dyokto/whosent/actions/workflows/test.yml/badge.svg)](https://github.com/dyokto/whosent/actions/workflows/test.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Built with Bubble Tea](https://img.shields.io/badge/Built%20with-Bubble%20Tea-B7A0E8.svg)](https://github.com/charmbracelet/bubbletea)
 
@@ -12,7 +12,7 @@ Who sent this agent? A TUI for delegation chains: JWT token exchange (RFC 8693 `
 
 ```bash
 # Go 1.27+
-go install github.com/kanywst/whosent/cmd/whosent@latest
+go install github.com/dyokto/whosent/cmd/whosent@latest
 ```
 
 ```bash
@@ -26,7 +26,7 @@ scoop bucket add kanywst https://github.com/kanywst/scoop-bucket
 scoop install kanywst/whosent
 ```
 
-[Releases](https://github.com/kanywst/whosent/releases) also carry binaries for macOS, Linux and Windows, `.deb` and `.rpm` packages, checksums, cosign signatures and an SBOM.
+[Releases](https://github.com/dyokto/whosent/releases) also carry binaries for macOS, Linux and Windows, `.deb` and `.rpm` packages, checksums, cosign signatures and an SBOM.
 
 ## Quick start
 
@@ -229,7 +229,7 @@ Time mode shows what `check --at` would report. A simulated revocation is labell
 - The network is used only to fetch key documents from https URLs you configure. Keys never come from the chain (a JWT's `jku`, `x5u`, `x5c` and `jwk` are ignored). Fetches stay on https through redirects and are capped at 1 MiB and 5 seconds.
 - Input is capped at 1 MiB, with per-format limits on links, blocks and caveats.
 
-Report a vulnerability through a [private advisory](https://github.com/kanywst/whosent/security/advisories/new). See [SECURITY.md](SECURITY.md).
+Report a vulnerability through a [private advisory](https://github.com/dyokto/whosent/security/advisories/new). See [SECURITY.md](SECURITY.md).
 
 ## Related
 
@@ -252,22 +252,31 @@ A new token format is an adapter under `internal/formats/<id>`; [docs/adapters.m
 
 Releases include Sigstore-signed checksums, a CycloneDX SBOM and SLSA build provenance.
 
+The repository moved from `kanywst/whosent` to `dyokto/whosent` after v0.6.1, so the signing identity depends on the release:
+
+| Releases | Repository for `-R` | Certificate identity |
+| --- | --- | --- |
+| after v0.6.1 | `dyokto/whosent` | `https://github.com/dyokto/whosent/.github/workflows/release.yml@refs/tags/<tag>` |
+| up to v0.6.1 | `kanywst/whosent` | `https://github.com/kanywst/whosent/.github/workflows/release.yml@refs/tags/<tag>` |
+
 ```bash
-gh attestation verify whosent-<version>-<os>-<arch>.tar.gz -R kanywst/whosent
+gh attestation verify whosent-<version>-<os>-<arch>.tar.gz -R dyokto/whosent
 ```
 
 ```bash
 TAG=v<version>
-gh release download "$TAG" -R kanywst/whosent -p '*-checksums.txt*'
+gh release download "$TAG" -R dyokto/whosent -p '*-checksums.txt*'
 
 cosign verify-blob \
   --bundle "whosent-${TAG#v}-checksums.txt.sigstore.json" \
-  --certificate-identity-regexp 'https://github.com/kanywst/whosent/.github/workflows/release.yml@refs/tags/' \
+  --certificate-identity "https://github.com/dyokto/whosent/.github/workflows/release.yml@refs/tags/${TAG}" \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
   "whosent-${TAG#v}-checksums.txt"
 
 sha256sum -c "whosent-${TAG#v}-checksums.txt" --ignore-missing
 ```
+
+For v0.6.1 and earlier, use `-R kanywst/whosent` with `gh attestation verify` and `gh release download`, and `--certificate-identity "https://github.com/kanywst/whosent/.github/workflows/release.yml@refs/tags/${TAG}"` with `cosign verify-blob`.
 
 ## License
 
