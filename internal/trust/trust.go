@@ -4,6 +4,7 @@
 package trust
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -98,6 +99,9 @@ func ReadFile(path string) ([]Source, error) {
 		return nil, fmt.Errorf("reading trust file: %w", err)
 	}
 	var f File
+	if err := validateJSONDocument(data); err != nil {
+		return nil, fmt.Errorf("parsing trust file %s: %w", path, err)
+	}
 	dec := json.NewDecoder(strings.NewReader(string(data)))
 	dec.DisallowUnknownFields()
 	if err := dec.Decode(&f); err != nil {
@@ -130,6 +134,60 @@ func ReadFile(path string) ([]Source, error) {
 		out = append(out, src)
 	}
 	return out, nil
+}
+
+func validateJSONDocument(data []byte) error {
+	dec := json.NewDecoder(bytes.NewReader(data))
+	var walk func() error
+	walk = func() error {
+		tok, err := dec.Token()
+		if err != nil {
+			return err
+		}
+		switch d := tok.(type) {
+		case json.Delim:
+			switch d {
+			case '{':
+				seen := map[string]bool{}
+				for dec.More() {
+					key, err := dec.Token()
+					if err != nil {
+						return err
+					}
+					name := key.(string)
+					if seen[name] {
+						return fmt.Errorf("duplicate object key %q", name)
+					}
+					seen[name] = true
+					if err := walk(); err != nil {
+						return err
+					}
+				}
+				_, err = dec.Token()
+				return err
+			case '[':
+				for dec.More() {
+					if err := walk(); err != nil {
+						return err
+					}
+				}
+				_, err = dec.Token()
+				return err
+			}
+		}
+		return nil
+	}
+	if err := walk(); err != nil {
+		return err
+	}
+	var extra json.RawMessage
+	if err := dec.Decode(&extra); err != io.EOF {
+		if err == nil {
+			return errors.New("trailing JSON data")
+		}
+		return err
+	}
+	return nil
 }
 
 // source reads one entry's key location, file or URL.

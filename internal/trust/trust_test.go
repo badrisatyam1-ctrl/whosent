@@ -43,6 +43,8 @@ func TestReadFileRefusesAmbiguity(t *testing.T) {
 		"neither":               `{"issuers":{"a":{}}}`,
 		"an unknown member":     `{"issuers":{"a":{"jwks":"x"}}}`,
 		"not JSON":              `nope`,
+		"trailing value":        `{"issuers":{"a":{"jwks_file":"x"}}} {"issuers":{}}`,
+		"repeated issuer key":   `{"issuers":{"a":{"jwks_file":"x"},"a":{"jwks_url":"https://y"}}}`,
 	}
 	for name, body := range tests {
 		t.Run(name, func(t *testing.T) {
