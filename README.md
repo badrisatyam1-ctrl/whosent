@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/dyokto/.github/main/assets/projects/whosent.png" width="96" alt="whosent">
+
 # whosent
 
 [![Test](https://github.com/dyokto/whosent/actions/workflows/test.yml/badge.svg)](https://github.com/dyokto/whosent/actions/workflows/test.yml)
